@@ -488,7 +488,7 @@
     <div class="facts-bar">
       <div class="wrap">
         <div class="hero-facts" role="group" aria-label="Highlights">
-          <div><b>22 <i>items</i></b><span>Core lines in the catalog</span></div>
+          <div><b>23 <i>items</i></b><span>Core lines in the catalog</span></div>
           <div><b>By the <i>case</i></b><span>Wholesale pack sizes</span></div>
           <div><b>One <i>quote</i></b><span>For your whole list</span></div>
           <div><b>LA <i>County</i></b><span>Local and in person</span></div>
@@ -513,7 +513,7 @@
         <div class="sec-head">
           <div class="kicker">Catalog index</div>
           <h2 id="home-cat-heading">Shop by department</h2>
-          <p>Three departments of everyday, high-turnover supplies. Pick one to open the catalog filtered to it, or <a href="#/catalog?dept=all" style="font-weight:700;color:var(--brand-text)">see everything at once</a>.</p>
+          <p>Four departments of everyday, high-turnover supplies. Pick one to open the catalog filtered to it, or <a href="#/catalog?dept=all" style="font-weight:700;color:var(--brand-text)">see everything at once</a>.</p>
         </div>
         <div class="cat-index" id="catIndex"></div>
       </div>
@@ -744,7 +744,7 @@
           <div class="panel">
             <h3>At a glance</h3>
             <ul style="margin:8px 0 0;padding-left:18px;color:var(--ink-2);font-size:15px;line-height:1.8">
-              <li><b style="color:var(--ink)">22 core items</b> across three departments</li>
+              <li><b style="color:var(--ink)">23 core items</b> across four departments</li>
               <li><b style="color:var(--ink)">Sold by the case</b> in practical pack sizes</li>
               <li><b style="color:var(--ink)">Local delivery</b> to your store</li>
               <li><b style="color:var(--ink)">One list, one quote</b> at current supplier cost</li>
@@ -897,7 +897,7 @@
         </div>
         <div class="pages-grid">
           <a class="page-card" href="#/home"><span class="pc-no">PAGE 01</span><h3>Home</h3><p>Highlights, departments, who we serve, and how ordering works.</p><span class="pc-go">Open page</span></a>
-          <a class="page-card" href="#/catalog"><span class="pc-no">PAGE 02</span><h3>Catalog</h3><p>All 22 items with search, department filters, and pack sizes. Add cases to your list.</p><span class="pc-go">Open page</span></a>
+          <a class="page-card" href="#/catalog"><span class="pc-no">PAGE 02</span><h3>Catalog</h3><p>All 23 items with search, department filters, and pack sizes. Add cases to your list.</p><span class="pc-go">Open page</span></a>
           <a class="page-card" href="#/how"><span class="pc-no">PAGE 03</span><h3>How to Order</h3><p>The four steps from list to delivery, why stores buy from us, and the full FAQ.</p><span class="pc-go">Open page</span></a>
           <a class="page-card" href="#/order"><span class="pc-no">PAGE 04</span><h3>Your Order</h3><p>Review your list, add your store details, and send it in on WhatsApp for one quote.</p><span class="pc-go">Open page</span></a>
           <a class="page-card" href="#/about"><span class="pc-no">PAGE 05</span><h3>About</h3><p>How we source line by line, what we stock, and the areas we serve in Los Angeles County, San Bernardino County and Riverside County.</p><span class="pc-go">Open page</span></a>
@@ -1004,14 +1004,16 @@ var PRODUCTS = [
   {id:"sq-round16", name:"Black Container Round 16oz", cat:"Containers & Cups", desc:"Black round containers, 16 oz, with lids, for soups, salads and deli items.", pack:"150 sets / case"},
   {id:"sq-round32", name:"Black Container Round 32oz", cat:"Containers & Cups", desc:"Black round containers, 32 oz, with lids, for large portions and meal prep.", pack:"150 sets / case"},
   {id:"sq-white96", name:"Container White One Compartment 9x6", cat:"Containers & Cups", desc:"White one compartment containers, 9 by 6, for takeout meals.", pack:"150 / case"},
-  {id:"rect12", name:"12 oz Rectangular Microwaveable Container with Lid", cat:"Containers & Cups", desc:"Compact rectangular containers with lids for sides and small portions.", pack:"150 sets / case"}
+  {id:"rect12", name:"12 oz Rectangular Microwaveable Container with Lid", cat:"Containers & Cups", desc:"Compact rectangular containers with lids for sides and small portions.", pack:"150 sets / case"},
+  {id:"foil-sheets-9", name:"Aluminum Foil Sheets, 12 Mic, 9 inch", cat:"Foil & Wrap", desc:"Pre-cut aluminum foil sheets, 225 by 275 mm, about 9 by 11 inches, 12 microns thick. 500 sheets per pack, 6 packs per case, for wrapping and covering.", pack:"3,000 sheets / case (6 packs of 500)"}
 ];
-var CATS = ["All","Containers & Cups","Paper & Bags","Gloves & PPE"];
-var CAT_SLUGS = {"Containers & Cups":"containers-cups","Paper & Bags":"paper-bags","Gloves & PPE":"gloves-ppe"};
+var CATS = ["All","Containers & Cups","Paper & Bags","Gloves & PPE","Foil & Wrap"];
+var CAT_SLUGS = {"Containers & Cups":"containers-cups","Paper & Bags":"paper-bags","Gloves & PPE":"gloves-ppe","Foil & Wrap":"foil-wrap"};
 var CAT_BLURBS = {
   "Containers & Cups":"Takeout containers, deli containers, portion cups, plates and paper cups.",
   "Paper & Bags":"Toilet tissue, toilet paper and hand towel rolls.",
-  "Gloves & PPE":"Black nitrile gloves for food prep, cleaning and shop use."
+  "Gloves & PPE":"Black nitrile gloves for food prep, cleaning and shop use.",
+  "Foil & Wrap":"Pre-cut aluminum foil sheets for wrapping and covering."
 };
 var FEATURED = ["nitrile","sq-mfpp66","sq-portion15","sq-handtowel","tp","rect24"];
 var order = {};
@@ -1211,7 +1213,7 @@ renderCatIndex(); render(); renderFeatured(); renderOrder();
     }
   }
   var current='home';
-  var DEPT = {'containers-cups':'Containers & Cups','paper-bags':'Paper & Bags','gloves-ppe':'Gloves & PPE','all':'All'};
+  var DEPT = {'containers-cups':'Containers & Cups','paper-bags':'Paper & Bags','gloves-ppe':'Gloves & PPE','foil-wrap':'Foil & Wrap','all':'All'};
   function applyDept(){
     if(current!=='catalog') return;
     var m=(location.hash||'').match(/[?&]dept=([a-z-]+)/i);
