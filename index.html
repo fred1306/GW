@@ -217,6 +217,17 @@
   .modal-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:14px;margin-top:2px}
   .modal-inquire{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
   .modal-inquire .btn{min-height:44px;flex:1 1 160px;text-align:center}
+  .modal-share-status{margin:10px 0 0;font-size:14.5px;font-weight:700;color:var(--brand-text);text-align:center}
+  .modal-share-status:empty{display:none}
+  .share-menu{margin-top:14px;border:1.5px solid var(--line);border-radius:16px;padding:14px;background:var(--surface-2)}
+  .share-menu[hidden]{display:none}
+  .share-menu-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .share-menu-head h3{font-size:17px;color:var(--brand-text)}
+  .share-menu-close{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1.5px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:800;font-size:13.5px;cursor:pointer;font-family:inherit;min-height:44px}
+  .share-menu-close:hover{border-color:var(--accent);color:var(--accent-text)}
+  .share-options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  .share-option{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:10px 8px;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;color:var(--brand-text);font-weight:800;font-size:15px;font-family:inherit;text-decoration:none;cursor:pointer}
+  .share-option:hover{border-color:var(--accent);color:var(--accent-text);background:var(--accent-tint)}
 
   /* Catalog tools */
   .catalog-tools{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;gap:14px;box-shadow:var(--shadow-md)}
@@ -998,8 +1009,24 @@
     <div class="pack" id="pmPack"></div>
     <div class="modal-foot"><span class="price ask">Ask for price</span><button type="button" class="add-btn" id="pmAdd">+ Add to order</button></div>
     <div class="modal-inquire">
+      <button type="button" class="btn btn-primary btn-sm" id="pmShare" aria-label="Share this item" aria-haspopup="true" aria-expanded="false" aria-controls="pmShareMenu">Share</button>
       <a class="btn btn-whatsapp btn-sm" id="pmInquire" href="https://wa.me/16266002220" target="_blank" rel="noopener" aria-label="Inquire about this item on WhatsApp">Inquire about this item</a>
     </div>
+    <div class="share-menu" id="pmShareMenu" role="group" aria-labelledby="pmShareMenuTitle" hidden>
+      <div class="share-menu-head">
+        <h3 id="pmShareMenuTitle">Share this item</h3>
+        <button type="button" class="share-menu-close" id="pmShareClose" aria-label="Close share options"><span aria-hidden="true">&#215;</span> Close</button>
+      </div>
+      <div class="share-options">
+        <a class="share-option" id="pmShareWhatsApp" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="share-option" id="pmShareMessages" href="sms:?&amp;body=">Messages</a>
+        <a class="share-option" id="pmShareMessenger" href="fb-messenger://share/">Messenger</a>
+        <a class="share-option" id="pmShareFacebook" href="https://www.facebook.com/sharer/sharer.php" target="_blank" rel="noopener">Facebook</a>
+        <a class="share-option" id="pmShareEmail" href="mailto:">Email</a>
+        <button type="button" class="share-option" id="pmShareCopy">Copy link</button>
+      </div>
+    </div>
+    <p class="modal-share-status" id="pmShareStatus" role="status" aria-live="polite"></p>
   </div>
 </div>
 
@@ -1191,6 +1218,8 @@ var modalOverlay=document.getElementById('productModalOverlay');
 var modalEl=document.getElementById('productModal');
 var modalProductId=null;
 var modalLastFocus=null;
+var shareMenuEl=document.getElementById('pmShareMenu');
+var shareBtnEl=document.getElementById('pmShare');
 function currentRoute(){
   return (location.hash||'').replace(/^#\/?/,'').split('?')[0].split('/')[0];
 }
@@ -1220,6 +1249,38 @@ function modalAddLabel(p){
   btn.classList.toggle('added', n>0);
   btn.setAttribute('aria-label', n>0 ? ('In list ('+n+'): '+p.name+'. Activate to add another case.') : ('Add to order: '+p.name));
 }
+function productShareData(p){
+  var url='https://generalwholesale.co/'+productHash(p);
+  return {url:url, text:p.name+' ('+p.pack+') at General Wholesale Co.'};
+}
+function closeShareMenu(returnFocus){
+  if(!shareMenuEl || shareMenuEl.hidden) return;
+  shareMenuEl.hidden=true;
+  if(shareBtnEl) shareBtnEl.setAttribute('aria-expanded','false');
+  if(returnFocus && shareBtnEl) shareBtnEl.focus();
+}
+function openShareMenu(p){
+  var d=productShareData(p);
+  var full=d.text+' '+d.url;
+  var links={
+    pmShareWhatsApp:{href:'https://wa.me/?text='+encodeURIComponent(full), label:'Share on WhatsApp: '+p.name},
+    pmShareMessages:{href:'sms:?&body='+encodeURIComponent(full), label:'Share by Messages: '+p.name},
+    pmShareMessenger:{href:'fb-messenger://share/?link='+encodeURIComponent(d.url)+'&quote='+encodeURIComponent(d.text), label:'Share on Messenger: '+p.name},
+    pmShareFacebook:{href:'https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(d.url)+'&quote='+encodeURIComponent(d.text), label:'Share on Facebook: '+p.name},
+    pmShareEmail:{href:'mailto:?subject='+encodeURIComponent(p.name+' at General Wholesale Co.')+'&body='+encodeURIComponent(d.text+'\n'+d.url), label:'Share by Email: '+p.name}
+  };
+  Object.keys(links).forEach(function(id){
+    var a=document.getElementById(id);
+    a.href=links[id].href;
+    a.setAttribute('aria-label',links[id].label);
+  });
+  document.getElementById('pmShareCopy').setAttribute('aria-label','Copy link for '+p.name);
+  shareMenuEl.hidden=false;
+  shareBtnEl.setAttribute('aria-expanded','true');
+  var first=document.getElementById('pmShareWhatsApp');
+  if(first) first.focus();
+  if(shareMenuEl.scrollIntoView) shareMenuEl.scrollIntoView({block:'nearest'});
+}
 function openProductModal(id){
   var p=PRODUCTS.find(function(x){return x.id===id});
   if(!p || !modalOverlay) return false;
@@ -1241,6 +1302,11 @@ function openProductModal(id){
   var inquire=document.getElementById('pmInquire');
   inquire.href='https://wa.me/16266002220?text='+encodeURIComponent("Hi, I'd like to ask about "+p.name+' ('+p.pack+').');
   inquire.setAttribute('aria-label','Inquire about this item on WhatsApp: '+p.name);
+  var shareBtn=document.getElementById('pmShare');
+  shareBtn.textContent='Share';
+  shareBtn.setAttribute('aria-label','Share this item: '+p.name);
+  closeShareMenu(false);
+  document.getElementById('pmShareStatus').textContent='';
   if(currentRoute()==='catalog') catalogHighlightId=id;
   var card=findCard(id);
   if(card) card.classList.add('is-highlighted');
@@ -1252,6 +1318,7 @@ function openProductModal(id){
 function closeProductModal(){
   if(!modalOverlay || modalOverlay.hidden) return;
   var id=modalProductId;
+  closeShareMenu(false);
   modalOverlay.hidden=true;
   document.body.style.overflow='';
   modalProductId=null;
@@ -1271,7 +1338,18 @@ function closeProductModal(){
 document.getElementById('pmClose').addEventListener('click',closeProductModal);
 modalOverlay.addEventListener('click',function(e){ if(e.target===modalOverlay) closeProductModal(); });
 document.addEventListener('keydown',function(e){
-  if(e.key==='Escape' && modalOverlay && !modalOverlay.hidden){ closeProductModal(); }
+  if(e.key!=='Escape' || !modalOverlay || modalOverlay.hidden) return;
+  if(shareMenuEl && !shareMenuEl.hidden){ closeShareMenu(true); }
+  else { closeProductModal(); }
+});
+modalEl.addEventListener('click',function(e){
+  if(!shareMenuEl || shareMenuEl.hidden) return;
+  if(e.target.closest && (e.target.closest('#pmShareMenu') || e.target.closest('#pmShare'))) return;
+  closeShareMenu(false);
+});
+document.getElementById('pmShareClose').addEventListener('click',function(){ closeShareMenu(true); });
+['pmShareWhatsApp','pmShareMessages','pmShareMessenger','pmShareFacebook','pmShareEmail'].forEach(function(id){
+  document.getElementById(id).addEventListener('click',function(){ closeShareMenu(false); });
 });
 modalEl.addEventListener('keydown',function(e){
   if(e.key!=='Tab') return;
@@ -1290,6 +1368,52 @@ document.getElementById('pmAdd').addEventListener('click',function(){
   render(); renderFeatured(); renderOrder();
   modalAddLabel(p);
   toast('Added: '+p.name);
+});
+document.getElementById('pmShare').addEventListener('click',function(){
+  var p=PRODUCTS.find(function(x){return x.id===modalProductId});
+  if(!p) return;
+  if(shareMenuEl && !shareMenuEl.hidden){ closeShareMenu(true); return; }
+  var d=productShareData(p);
+  var shareData={title:p.name,text:d.text,url:d.url};
+  var canNative=!!navigator.share;
+  if(canNative && navigator.canShare){
+    try{ canNative=navigator.canShare(shareData); }catch(e){ canNative=false; }
+  }
+  if(canNative){
+    navigator.share(shareData).catch(function(err){
+      if(err && err.name==='AbortError') return;
+      if(modalProductId===p.id && modalOverlay && !modalOverlay.hidden) openShareMenu(p);
+    });
+  } else {
+    openShareMenu(p);
+  }
+});
+document.getElementById('pmShareCopy').addEventListener('click',function(){
+  var p=PRODUCTS.find(function(x){return x.id===modalProductId});
+  if(!p) return;
+  var d=productShareData(p);
+  var status=document.getElementById('pmShareStatus');
+  function copied(){
+    closeShareMenu(false);
+    status.textContent='Copied. Paste it anywhere to share this item.';
+    if(shareBtnEl) shareBtnEl.focus();
+  }
+  function failed(){
+    status.textContent='Copy this link to share: '+d.url;
+  }
+  var payload=d.text+'\n'+d.url;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(payload).then(copied,failed);
+  } else {
+    var ta=document.createElement('textarea');
+    ta.value=payload; ta.setAttribute('readonly','');
+    ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    var ok=false;
+    try{ ok=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+    if(ok) copied(); else failed();
+  }
 });
 document.addEventListener('click',function(e){
   if(modalOverlay && !modalOverlay.hidden) return;
