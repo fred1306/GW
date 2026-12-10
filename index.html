@@ -14,6 +14,7 @@
   :root{
     --brand:#16365e; --brand-2:#102a4a; --brand-deep:#0a1f3a; --brand-text:#16365e;
     --accent:#bd4c0d; --accent-dark:#a63f08; --accent-tint:#fdf0e6; --accent-text:#9a3d0e;
+    --danger:#b91c1c; --danger-tint:#fef2f2; --danger-border:#fca5a5; --danger-text:#991b1b;
     --on-brand:#ffffff; --on-accent:#ffffff;
     --whatsapp:#1e4a7a; --whatsapp-hover:#16365e;
     --placeholder:#5a6a7f; --focus:#bd4c0d; --focus-on-dark:#ffb38a;
@@ -188,9 +189,9 @@
   .add-btn:hover{background:var(--brand-2)}
   .add-btn:active{transform:translateY(1px)}
   .add-btn.added{background:var(--accent);color:var(--on-accent)}
-  .add-btn:disabled{background:var(--surface-2);color:var(--ink-2);cursor:not-allowed}
-  .add-btn:disabled:hover{background:var(--surface-2)}
-  .stock-badge{align-self:flex-start;display:inline-flex;align-items:center;font-size:12.5px;font-weight:800;letter-spacing:.02em;color:var(--on-brand);background:var(--brand);padding:5px 11px;border-radius:999px;line-height:1.35}
+  .add-btn:disabled{background:var(--danger-tint);color:var(--danger-text);border:1px solid var(--danger-border);cursor:not-allowed}
+  .add-btn:disabled:hover{background:var(--danger-tint)}
+  .stock-badge{align-self:flex-start;display:inline-flex;align-items:center;font-size:12.5px;font-weight:800;letter-spacing:.02em;color:#ffffff;background:var(--danger);padding:5px 11px;border-radius:999px;line-height:1.35}
   .modal-badges{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
   .card-dim[hidden],.stock-badge[hidden]{display:none}
   .card-photo{margin:0;aspect-ratio:4/3;background:#ffffff;border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden}
