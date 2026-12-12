@@ -465,6 +465,21 @@
     .panel{border:1px solid #000;box-shadow:none}
     a{text-decoration:none;color:#000}
   }
+  .form-card{border:1.5px solid var(--line);border-radius:20px;padding:22px 22px 8px;margin:0 0 22px;background:var(--bg)}
+  .form-card legend{font-weight:800;font-size:1.125rem;padding:0 8px;color:var(--ink)}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+  .form-grid .span2{grid-column:span 2}
+  @media(max-width:720px){.form-grid{grid-template-columns:1fr}.form-grid .span2{grid-column:span 1}}
+  .form-note{font-size:0.9375rem;color:var(--ink-2);margin:0 0 16px}
+  .cert-box{border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;margin:6px 0 18px;background:var(--surface-2);font-size:0.9375rem;line-height:1.6}
+  .cert-box p{margin:0 0 10px}
+  .cert-box p:last-child{margin-bottom:0}
+  .check-field{margin:4px 0 16px}
+  .check-label{display:flex;gap:10px;align-items:flex-start;font-weight:600;cursor:pointer}
+  .check-label input{width:20px;height:20px;margin-top:2px;flex:0 0 auto}
+  .form-actions{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 14px}
+  .form-error{color:var(--danger-text,#b91c1c);font-weight:700;margin:0 0 14px}
+  .form-success{color:var(--brand-text);font-weight:800;margin:14px 0 0}
 </style>
 </head>
 <body>
@@ -489,6 +504,7 @@
       <a href="#/order" data-nav="order">Your Order</a>
       <a href="#/about" data-nav="about">About</a>
       <a href="#/contact" data-nav="contact">Contact</a>
+      <a href="#/become-a-customer" data-nav="become-a-customer">Become a Customer</a>
     </nav>
     <div class="head-actions">
       <a class="header-phone" href="https://wa.me/16266002220" target="_blank" rel="noopener noreferrer" aria-label="(626) 600-2220, WhatsApp: message General Wholesale Co. (opens in new tab)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span class="num">(626) 600-2220</span></a>
@@ -846,6 +862,123 @@
     </section>
   </div>
 
+  <!-- ================= PAGE: BECOME A CUSTOMER ================= -->
+  <div class="page" id="page-become-a-customer" data-page="become-a-customer">
+    <div class="page-head">
+      <div class="wrap">
+        <div class="crumb">Become a Customer</div>
+        <h1>Open a wholesale account</h1>
+        <p>General Wholesale Co. sells by the case to businesses for resale. Fill in your business information and your California Resale Certificate details below. Everything you send goes straight to our email, and we reply to set up your account.</p>
+      </div>
+    </div>
+    <section aria-label="New customer application">
+      <div class="wrap">
+        <form id="customerForm" novalidate>
+          <fieldset class="form-card">
+            <legend>Business information</legend>
+            <div class="form-grid">
+              <div class="field"><label for="bcLegalName">Business legal name *</label><input id="bcLegalName" name="Business legal name" type="text" autocomplete="organization" required placeholder="e.g. Sunrise Deli LLC" /></div>
+              <div class="field"><label for="bcDba">DBA, if different</label><input id="bcDba" name="DBA" type="text" placeholder="Doing business as" /></div>
+              <div class="field"><label for="bcBizType">Business type *</label>
+                <select id="bcBizType" name="Business type" required>
+                  <option value="">Choose one</option>
+                  <option>Restaurant or cafe</option>
+                  <option>Convenience store or market</option>
+                  <option>Gas station</option>
+                  <option>Food truck or catering</option>
+                  <option>Bakery</option>
+                  <option>Wholesaler or distributor</option>
+                  <option>Other</option>
+                </select></div>
+              <div class="field"><label for="bcEntity">Entity type</label>
+                <select id="bcEntity" name="Entity type">
+                  <option value="">Choose one</option>
+                  <option>Sole proprietor</option>
+                  <option>LLC</option>
+                  <option>Corporation</option>
+                  <option>Partnership</option>
+                  <option>Other</option>
+                </select></div>
+              <div class="field"><label for="bcYears">Years in business</label><input id="bcYears" name="Years in business" type="text" inputmode="numeric" placeholder="e.g. 5" /></div>
+              <div class="field"><label for="bcWebsite">Website or social page</label><input id="bcWebsite" name="Website" type="text" placeholder="Optional" /></div>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-card">
+            <legend>Contact person</legend>
+            <div class="form-grid">
+              <div class="field"><label for="bcContactName">Your full name *</label><input id="bcContactName" name="Contact name" type="text" autocomplete="name" required placeholder="Owner or buyer name" /></div>
+              <div class="field"><label for="bcTitle">Title</label><input id="bcTitle" name="Title" type="text" placeholder="Owner, manager, buyer" /></div>
+              <div class="field"><label for="bcEmail">Email *</label><input id="bcEmail" name="Email" type="email" autocomplete="email" required placeholder="you@yourbusiness.com" /></div>
+              <div class="field"><label for="bcPhone">Phone *</label><input id="bcPhone" name="Phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(626) 555-0100" /></div>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-card">
+            <legend>Business address</legend>
+            <div class="form-grid">
+              <div class="field span2"><label for="bcStreet">Street address *</label><input id="bcStreet" name="Street address" type="text" autocomplete="street-address" required placeholder="1234 Main St" /></div>
+              <div class="field"><label for="bcSuite">Suite or unit</label><input id="bcSuite" name="Suite" type="text" placeholder="Optional" /></div>
+              <div class="field"><label for="bcCity">City *</label><input id="bcCity" name="City" type="text" autocomplete="address-level2" required /></div>
+              <div class="field"><label for="bcState">State *</label><input id="bcState" name="State" type="text" autocomplete="address-level1" value="CA" required /></div>
+              <div class="field"><label for="bcZip">ZIP code *</label><input id="bcZip" name="ZIP" type="text" inputmode="numeric" autocomplete="postal-code" required /></div>
+            </div>
+            <div class="field check-field">
+              <label class="check-label"><input id="bcSameDelivery" type="checkbox" checked /> Delivery address is the same as the business address</label>
+            </div>
+            <div id="bcDeliveryFields" hidden>
+              <div class="form-grid">
+                <div class="field span2"><label for="bcDelStreet">Delivery street address</label><input id="bcDelStreet" name="Delivery street address" type="text" /></div>
+                <div class="field"><label for="bcDelSuite">Delivery suite or unit</label><input id="bcDelSuite" name="Delivery suite" type="text" /></div>
+                <div class="field"><label for="bcDelCity">Delivery city</label><input id="bcDelCity" name="Delivery city" type="text" /></div>
+                <div class="field"><label for="bcDelState">Delivery state</label><input id="bcDelState" name="Delivery state" type="text" value="CA" /></div>
+                <div class="field"><label for="bcDelZip">Delivery ZIP code</label><input id="bcDelZip" name="Delivery ZIP" type="text" inputmode="numeric" /></div>
+              </div>
+            </div>
+            <div class="field"><label for="bcDeliveryNotes">Delivery notes</label><textarea id="bcDeliveryNotes" name="Delivery notes" rows="2" placeholder="Delivery hours, back door, parking, anything we should know"></textarea></div>
+          </fieldset>
+
+          <fieldset class="form-card">
+            <legend>California Resale Certificate, Form CDTFA-230</legend>
+            <p class="form-note">We sell for resale only, so we need your California seller's permit number on file. This section follows the California Resale Certificate, Form CDTFA-230. You can also <a href="https://www.cdtfa.ca.gov/formspubs/cdtfa230.pdf" target="_blank" rel="noopener noreferrer">download the official CDTFA-230 form (PDF)</a> and email the signed copy to info@generalwholesale.co.</p>
+            <div class="form-grid">
+              <div class="field"><label for="bcPermit">California seller's permit number *</label><input id="bcPermit" name="CA seller permit number" type="text" required placeholder="e.g. 123-456789" /></div>
+              <div class="field"><label for="bcPermitDate">Permit effective date</label><input id="bcPermitDate" name="Permit effective date" type="date" /></div>
+              <div class="field span2"><label for="bcProperty">Description of property purchased for resale *</label><input id="bcProperty" name="Property purchased for resale" type="text" required value="Restaurant and food service supplies, packaging and disposable products" /></div>
+            </div>
+            <div class="cert-box">
+              <p><b>Resale certificate statement.</b> The undersigned hereby certifies: That the property described above, which I shall purchase from General Wholesale Co., will be sold by me in the form of tangible personal property; or, if the property is purchased for use in manufacturing or producing tangible personal property for sale, I will make no use of the property other than retention, demonstration or display while holding it for sale in the regular course of business, or use in manufacturing or producing tangible personal property for sale. I understand that if I use the property so purchased for any purpose other than retention, demonstration, or display while holding it for sale in the regular course of business, or use in manufacturing or producing tangible personal property for sale, I must report and pay the tax, measured by the purchase price of the property.</p>
+              <p>I further certify that I hold a valid seller's permit issued pursuant to the Sales and Use Tax Law, the number of which is shown above.</p>
+            </div>
+            <div class="form-grid">
+              <div class="field"><label for="bcSignName">Printed name of purchaser or authorized representative *</label><input id="bcSignName" name="Certificate printed name" type="text" required /></div>
+              <div class="field"><label for="bcSignTitle">Title *</label><input id="bcSignTitle" name="Certificate title" type="text" required placeholder="Owner, manager" /></div>
+              <div class="field"><label for="bcSignDate">Date *</label><input id="bcSignDate" name="Certificate date" type="date" required /></div>
+              <div class="field"><label for="bcSignature">Type your full name as your signature *</label><input id="bcSignature" name="Signature" type="text" required placeholder="Your full name" /></div>
+            </div>
+            <div class="field check-field">
+              <label class="check-label"><input id="bcCertify" type="checkbox" required /> I certify under penalty of perjury that the information on this form is true and correct, and that I hold a valid California seller's permit. *</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-card">
+            <legend>Anything else</legend>
+            <div class="field"><label for="bcNotes">What are you looking to buy, and how often?</label><textarea id="bcNotes" name="Notes" rows="3" placeholder="Items you need, estimated order size, delivery frequency"></textarea></div>
+          </fieldset>
+
+          <p id="bcError" class="form-error" role="alert" hidden></p>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="bcSubmit">Send application</button>
+            <button type="button" class="btn btn-ghost" id="bcEmailBtn">Send by email instead</button>
+            <button type="button" class="btn btn-whatsapp" id="bcWhatsBtn">Send on WhatsApp</button>
+          </div>
+          <p class="form-note">Your application is emailed to info@generalwholesale.co. We reply by email or phone to confirm your account, pricing and delivery.</p>
+          <p id="bcSuccess" class="form-success" role="status" hidden>Thank you. Your application was sent to info@generalwholesale.co. We will reply soon to set up your account.</p>
+        </form>
+      </div>
+    </section>
+  </div>
+
   <!-- ================= PAGE: PRIVACY POLICY ================= -->
   <div class="page" id="page-privacy" data-page="privacy">
     <div class="page-head">
@@ -953,7 +1086,8 @@
           <a class="page-card" href="#/contact"><span class="pc-no">PAGE 06</span><h3>Contact</h3><p>Email info@generalwholesale.co or WhatsApp (626) 600-2220, plus delivery details.</p><span class="pc-go">Open page</span></a>
           <a class="page-card" href="#/privacy"><span class="pc-no">PAGE 07</span><h3>Privacy Policy</h3><p>What this site collects, what it does not, and your California privacy rights.</p><span class="pc-go">Open page</span></a>
           <a class="page-card" href="#/accessibility"><span class="pc-no">PAGE 08</span><h3>Accessibility</h3><p>Our ADA and WCAG 2.2 AA statement, built in tools, and ordering by email or WhatsApp.</p><span class="pc-go">Open page</span></a>
-          <a class="page-card" href="#/sitemap"><span class="pc-no">PAGE 09</span><h3>Sitemap</h3><p>You are here. Every page on this site listed in one place.</p><span class="pc-go">Open page</span></a>
+          <a class="page-card" href="#/become-a-customer"><span class="pc-no">PAGE 09</span><h3>Become a Customer</h3><p>Open a wholesale account. Business information and your California Resale Certificate, Form CDTFA-230.</p><span class="pc-go">Open page</span></a>
+          <a class="page-card" href="#/sitemap"><span class="pc-no">PAGE 10</span><h3>Sitemap</h3><p>You are here. Every page on this site listed in one place.</p><span class="pc-go">Open page</span></a>
         </div>
       </div>
     </section>
@@ -979,6 +1113,7 @@
           <a href="#/order">Your Order</a>
           <a href="#/about">About</a>
           <a href="#/contact">Contact</a>
+          <a href="#/become-a-customer">Become a Customer</a>
         </nav>
       </div>
       <div>
@@ -1609,6 +1744,7 @@ renderCatIndex(); render(); renderFeatured(); renderOrder();
     order:'Your Order - General Wholesale Co.',
     about:'About - General Wholesale Co.',
     contact:'Contact - General Wholesale Co.',
+    'become-a-customer':'Become a Customer - General Wholesale Co.',
     privacy:'Privacy Policy - General Wholesale Co.',
     accessibility:'Accessibility Statement - General Wholesale Co.',
     sitemap:'Sitemap - General Wholesale Co.'
@@ -1860,7 +1996,7 @@ document.getElementById('summaryBtn').addEventListener('click',function(){
   /* --- Quick jump shortcuts --- */
   var quickList=document.getElementById('quickList');
   var quickLabel=document.getElementById('quickPageLabel');
-  var pageNames={home:'Home',catalog:'Catalog',how:'How to Order',order:'Your Order',about:'About',contact:'Contact',privacy:'Privacy Policy',accessibility:'Accessibility',sitemap:'Sitemap'};
+  var pageNames={home:'Home',catalog:'Catalog',how:'How to Order',order:'Your Order',about:'About',contact:'Contact','become-a-customer':'Become a Customer',privacy:'Privacy Policy',accessibility:'Accessibility',sitemap:'Sitemap'};
   function ensureId(el, label){
     if(el.id) return el.id;
     el.id=uniqId('jump-'+slug(label)); return el.id;
@@ -1960,6 +2096,90 @@ document.getElementById('summaryBtn').addEventListener('click',function(){
   btn.addEventListener('click', function(){
     var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('a11y-no-motion');
     window.scrollTo({top:0, behavior: reduce ? 'auto' : 'smooth'});
+  });
+})();
+</script>
+<script>
+/* Become a Customer form. Sends the application to info@generalwholesale.co. */
+(function(){
+  var form=document.getElementById('customerForm');
+  if(!form) return;
+  var same=document.getElementById('bcSameDelivery');
+  var delFields=document.getElementById('bcDeliveryFields');
+  same.addEventListener('change',function(){ delFields.hidden=same.checked; });
+  var dateEl=document.getElementById('bcSignDate');
+  if(dateEl && !dateEl.value){ dateEl.value=new Date().toISOString().slice(0,10); }
+  function collect(){
+    var data={};
+    form.querySelectorAll('input,select,textarea').forEach(function(el){
+      if(!el.name) return;
+      var v=(el.value||'').trim();
+      if(v) data[el.name]=v;
+    });
+    data['Delivery address same as business']=same.checked?'Yes':'No';
+    data['Certified under penalty of perjury']=document.getElementById('bcCertify').checked?'Yes':'No';
+    return data;
+  }
+  function validate(){
+    var err=document.getElementById('bcError');
+    var missing=[];
+    form.querySelectorAll('[required]').forEach(function(el){
+      var label=form.querySelector('label[for="'+el.id+'"]');
+      var name=label?label.textContent.replace(/\s*\*\s*$/,''):el.name;
+      if(el.type==='checkbox'){ if(!el.checked) missing.push(name); }
+      else if(!(el.value||'').trim()) missing.push(name);
+    });
+    var email=document.getElementById('bcEmail').value.trim();
+    if(email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) missing.push('a valid email address');
+    if(missing.length){
+      err.textContent='Please fill in: '+missing.join(', ')+'.';
+      err.hidden=false;
+      err.scrollIntoView({behavior:'smooth',block:'center'});
+      return false;
+    }
+    err.hidden=true;
+    return true;
+  }
+  function bodyText(data){
+    var lines=['New customer application from generalwholesale.co',''];
+    Object.keys(data).forEach(function(k){ lines.push(k+': '+data[k]); });
+    return lines.join('\n');
+  }
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    if(!validate()) return;
+    var btn=document.getElementById('bcSubmit');
+    var data=collect();
+    data._subject='New customer application, '+(data['Business legal name']||'website');
+    data._template='table';
+    btn.disabled=true; btn.textContent='Sending...';
+    fetch('https://formsubmit.co/ajax/info@generalwholesale.co',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify(data)
+    }).then(function(r){ return r.json(); }).then(function(res){
+      if(res && (res.success===true || res.success==='true')){
+        document.getElementById('bcSuccess').hidden=false;
+        btn.textContent='Application sent';
+        document.getElementById('bcSuccess').scrollIntoView({behavior:'smooth',block:'center'});
+      } else { throw new Error('send failed'); }
+    }).catch(function(){
+      btn.disabled=false; btn.textContent='Send application';
+      var err=document.getElementById('bcError');
+      err.textContent='The form could not send right now. Please use Send by email instead, or Send on WhatsApp.';
+      err.hidden=false;
+    });
+  });
+  document.getElementById('bcEmailBtn').addEventListener('click',function(){
+    if(!validate()) return;
+    var data=collect();
+    var subject='New customer application, '+(data['Business legal name']||'website');
+    location.href='mailto:info@generalwholesale.co?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(bodyText(data));
+  });
+  document.getElementById('bcWhatsBtn').addEventListener('click',function(){
+    if(!validate()) return;
+    var data=collect();
+    window.open('https://wa.me/16266002220?text='+encodeURIComponent(bodyText(data)),'_blank','noopener');
   });
 })();
 </script>
