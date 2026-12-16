@@ -520,10 +520,10 @@
       <div class="quick-actions">
         <button type="button" class="quick-action-btn" id="expandAllBtn">Expand all</button>
         <button type="button" class="quick-action-btn" id="collapseAllBtn">Collapse all</button>
-        <button type="button" class="quick-action-btn primary" id="quickToggleBtn" aria-expanded="true" aria-controls="quickList">Hide shortcuts</button>
+        <button type="button" class="quick-action-btn primary" id="quickToggleBtn" aria-expanded="false" aria-controls="quickList">Show shortcuts</button>
       </div>
     </div>
-    <ul class="quick-list" id="quickList" aria-label="Sections on this page"></ul>
+    <ul class="quick-list" id="quickList" aria-label="Sections on this page" hidden></ul>
   </div>
 </div>
 
@@ -1867,7 +1867,7 @@ renderCatIndex(); render(); renderFeatured(); renderOrder();
   }
   function route(focusIt){
     var r=parseRoute();
-    if(!r){ if(!location.hash || location.hash==='#main'){ show(current,false); } return; }
+    if(!r){ if(!location.hash || location.hash==='#'){ current='home'; show('home',false); } else if(location.hash==='#main'){ show(current,false); } return; }
     current=r; show(r, focusIt); applyCatalogParams();
   }
   window.addEventListener('hashchange',function(){ route(true); });
