@@ -974,20 +974,10 @@
           <p id="bcError" class="form-error" role="alert" hidden></p>
           <div class="form-actions">
             <button type="submit" class="btn btn-primary" id="bcSubmit">Send application</button>
-            <button type="button" class="btn btn-ghost" id="bcEmailBtn">Send by email instead</button>
+            <button type="button" class="btn btn-ghost" id="bcEmailBtn">Send by email</button>
             <button type="button" class="btn btn-whatsapp" id="bcWhatsBtn">Send on WhatsApp</button>
           </div>
-          <p class="form-note"><b>Send application</b> sends direct to our inbox, no email app needed. <b>Send by email instead</b> opens your Gmail or email app with the application filled in, you press send. <b>Send on WhatsApp</b> opens WhatsApp with it filled in. All three work, pick any one.</p>
-          <div id="bcFallback" class="form-card" hidden>
-            <p style="margin:0 0 10px"><b>Send your application one of these ways.</b> Your filled application is ready in each option, just press send.</p>
-            <div class="form-actions">
-              <button type="button" class="btn btn-primary" id="bcGmailBtn">Open in Gmail</button>
-              <button type="button" class="btn btn-ghost" id="bcMailAppBtn">Open in my email app</button>
-              <button type="button" class="btn btn-whatsapp" id="bcWhatsBtn2">Send on WhatsApp</button>
-              <button type="button" class="btn btn-ghost" id="bcCopyBtn">Copy application text</button>
-            </div>
-            <p class="form-note" id="bcCopyNote" hidden>Copied. Paste it into an email to info@generalwholesale.co and send.</p>
-          </div>
+          <p class="form-note">Pick one way to send. <a href="#" id="bcCopyBtn">Copy application text</a></p><p class="form-note" id="bcCopyNote" hidden>Copied. Paste it into an email to info@generalwholesale.co and send.</p>
           <p class="form-note">Your application is emailed to info@generalwholesale.co. We reply by email or phone to confirm your account, pricing and delivery.</p>
           <p id="bcSuccess" class="form-success" role="status" hidden>Thank you. Your application was sent to info@generalwholesale.co. We will reply soon to set up your account.</p>
         </form>
@@ -2232,23 +2222,11 @@ document.getElementById('summaryBtn').addEventListener('click',function(){
     return lines.join('\n');
   }
   function subjectOf(data){ return 'New customer application, '+(data['Business legal name']||'website'); }
-  function showFallback(){
-    var fb=document.getElementById('bcFallback');
-    fb.hidden=false;
-    fb.scrollIntoView({behavior:'smooth',block:'center'});
-  }
   function openGmail(){
     if(!validate()) return;
     var data=collect();
     var url='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent('info@generalwholesale.co')+'&su='+encodeURIComponent(subjectOf(data))+'&body='+encodeURIComponent(bodyText(data));
     window.open(url,'_blank','noopener');
-    showFallback();
-  }
-  function openMailApp(){
-    if(!validate()) return;
-    var data=collect();
-    location.href='mailto:info@generalwholesale.co?subject='+encodeURIComponent(subjectOf(data))+'&body='+encodeURIComponent(bodyText(data));
-    showFallback();
   }
   function openWhats(){
     if(!validate()) return;
@@ -2264,11 +2242,8 @@ document.getElementById('summaryBtn').addEventListener('click',function(){
     data._template='table';
     data._captcha='false';
     data._url='https://generalwholesale.co/#/become-a-customer';
-    btn.disabled=false; btn.textContent='Send application';
-    showFallback();
-    var err0=document.getElementById('bcError');
-    err0.textContent='Your application is ready below. Pick Gmail, your email app, or WhatsApp and press send. We are also trying direct sending in the background.';
-    err0.hidden=false;
+    btn.disabled=true; btn.textContent='Sending...';
+    document.getElementById('bcError').hidden=true;
     var ctrl=('AbortController' in window)?new AbortController():null;
     var timer=ctrl?setTimeout(function(){ ctrl.abort(); },8000):null;
     fetch('https://formsubmit.co/ajax/info@generalwholesale.co',{
@@ -2279,7 +2254,6 @@ document.getElementById('summaryBtn').addEventListener('click',function(){
     }).then(function(r){ return r.json(); }).then(function(res){
       if(timer) clearTimeout(timer);
       if(res && (res.success===true || res.success==='true')){
-        document.getElementById('bcFallback').hidden=true;
         document.getElementById('bcSuccess').hidden=false;
         btn.textContent='Application sent';
         document.getElementById('bcSuccess').scrollIntoView({behavior:'smooth',block:'center'});
@@ -2288,17 +2262,13 @@ document.getElementById('summaryBtn').addEventListener('click',function(){
       if(timer) clearTimeout(timer);
       btn.disabled=false; btn.textContent='Send application';
       var err=document.getElementById('bcError');
-      err.textContent='Pick Gmail, your email app, or WhatsApp below and press send. Your application is filled in and ready.';
+      err.textContent='Direct sending did not go through. Please use Send by email or Send on WhatsApp above, your application is filled in and ready.';
       err.hidden=false;
-      showFallback();
-    });
+      });
   });
   document.getElementById('bcEmailBtn').addEventListener('click',openGmail);
-  document.getElementById('bcGmailBtn').addEventListener('click',openGmail);
-  document.getElementById('bcMailAppBtn').addEventListener('click',openMailApp);
   document.getElementById('bcWhatsBtn').addEventListener('click',openWhats);
-  document.getElementById('bcWhatsBtn2').addEventListener('click',openWhats);
-  document.getElementById('bcCopyBtn').addEventListener('click',function(){
+  document.getElementById('bcCopyBtn').addEventListener('click',function(ev){ ev.preventDefault();
     if(!validate()) return;
     var text=bodyText(collect());
     function done(){ document.getElementById('bcCopyNote').hidden=false; }
