@@ -975,6 +975,16 @@
             <button type="button" class="btn btn-ghost" id="bcEmailBtn">Send by email instead</button>
             <button type="button" class="btn btn-whatsapp" id="bcWhatsBtn">Send on WhatsApp</button>
           </div>
+          <div id="bcFallback" class="form-card" hidden>
+            <p style="margin:0 0 10px"><b>Send your application one of these ways.</b> Your filled application is ready in each option, just press send.</p>
+            <div class="form-actions">
+              <button type="button" class="btn btn-primary" id="bcGmailBtn">Open in Gmail</button>
+              <button type="button" class="btn btn-ghost" id="bcMailAppBtn">Open in my email app</button>
+              <button type="button" class="btn btn-whatsapp" id="bcWhatsBtn2">Send on WhatsApp</button>
+              <button type="button" class="btn btn-ghost" id="bcCopyBtn">Copy application text</button>
+            </div>
+            <p class="form-note" id="bcCopyNote" hidden>Copied. Paste it into an email to info@generalwholesale.co and send.</p>
+          </div>
           <p class="form-note">Your application is emailed to info@generalwholesale.co. We reply by email or phone to confirm your account, pricing and delivery.</p>
           <p id="bcSuccess" class="form-success" role="status" hidden>Thank you. Your application was sent to info@generalwholesale.co. We will reply soon to set up your account.</p>
         </form>
@@ -2204,41 +2214,83 @@ document.getElementById('summaryBtn').addEventListener('click',function(){
     Object.keys(data).forEach(function(k){ lines.push(k+': '+data[k]); });
     return lines.join('\n');
   }
+  function subjectOf(data){ return 'New customer application, '+(data['Business legal name']||'website'); }
+  function showFallback(){
+    var fb=document.getElementById('bcFallback');
+    fb.hidden=false;
+    fb.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+  function openGmail(){
+    if(!validate()) return;
+    var data=collect();
+    var url='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent('info@generalwholesale.co')+'&su='+encodeURIComponent(subjectOf(data))+'&body='+encodeURIComponent(bodyText(data));
+    window.open(url,'_blank','noopener');
+    showFallback();
+  }
+  function openMailApp(){
+    if(!validate()) return;
+    var data=collect();
+    location.href='mailto:info@generalwholesale.co?subject='+encodeURIComponent(subjectOf(data))+'&body='+encodeURIComponent(bodyText(data));
+    showFallback();
+  }
+  function openWhats(){
+    if(!validate()) return;
+    var data=collect();
+    window.open('https://wa.me/16266002220?text='+encodeURIComponent(bodyText(data)),'_blank','noopener');
+  }
   form.addEventListener('submit',function(ev){
     ev.preventDefault();
     if(!validate()) return;
     var btn=document.getElementById('bcSubmit');
     var data=collect();
-    data._subject='New customer application, '+(data['Business legal name']||'website');
+    data._subject=subjectOf(data);
     data._template='table';
+    data._captcha='false';
+    data._url='https://generalwholesale.co/#/become-a-customer';
     btn.disabled=true; btn.textContent='Sending...';
+    var ctrl=('AbortController' in window)?new AbortController():null;
+    var timer=ctrl?setTimeout(function(){ ctrl.abort(); },20000):null;
     fetch('https://formsubmit.co/ajax/info@generalwholesale.co',{
       method:'POST',
       headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify(data)
+      body:JSON.stringify(data),
+      signal:ctrl?ctrl.signal:undefined
     }).then(function(r){ return r.json(); }).then(function(res){
+      if(timer) clearTimeout(timer);
       if(res && (res.success===true || res.success==='true')){
+        document.getElementById('bcFallback').hidden=true;
         document.getElementById('bcSuccess').hidden=false;
         btn.textContent='Application sent';
         document.getElementById('bcSuccess').scrollIntoView({behavior:'smooth',block:'center'});
-      } else { throw new Error('send failed'); }
+      } else { throw new Error((res&&res.message)||'send failed'); }
     }).catch(function(){
+      if(timer) clearTimeout(timer);
       btn.disabled=false; btn.textContent='Send application';
       var err=document.getElementById('bcError');
-      err.textContent='The form could not send right now. Please use Send by email instead, or Send on WhatsApp.';
+      err.textContent='Direct sending is not available right now. Your application is filled and ready below, pick Gmail, your email app, or WhatsApp and press send.';
       err.hidden=false;
+      showFallback();
     });
   });
-  document.getElementById('bcEmailBtn').addEventListener('click',function(){
+  document.getElementById('bcEmailBtn').addEventListener('click',openGmail);
+  document.getElementById('bcGmailBtn').addEventListener('click',openGmail);
+  document.getElementById('bcMailAppBtn').addEventListener('click',openMailApp);
+  document.getElementById('bcWhatsBtn').addEventListener('click',openWhats);
+  document.getElementById('bcWhatsBtn2').addEventListener('click',openWhats);
+  document.getElementById('bcCopyBtn').addEventListener('click',function(){
     if(!validate()) return;
-    var data=collect();
-    var subject='New customer application, '+(data['Business legal name']||'website');
-    location.href='mailto:info@generalwholesale.co?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(bodyText(data));
-  });
-  document.getElementById('bcWhatsBtn').addEventListener('click',function(){
-    if(!validate()) return;
-    var data=collect();
-    window.open('https://wa.me/16266002220?text='+encodeURIComponent(bodyText(data)),'_blank','noopener');
+    var text=bodyText(collect());
+    function done(){ document.getElementById('bcCopyNote').hidden=false; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopy(); });
+    } else { fallbackCopy(); }
+    function fallbackCopy(){
+      var ta=document.createElement('textarea');
+      ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); done(); }catch(e){}
+      document.body.removeChild(ta);
+    }
   });
 })();
 </script>
