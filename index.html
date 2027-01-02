@@ -722,7 +722,7 @@
     <div class="facts-bar">
       <div class="wrap">
         <div class="hero-facts" role="group" aria-label="Highlights">
-          <div><b>84 <i>items</i></b><span>Core lines in the catalog</span></div>
+          <div><b><span data-catalog-count>84</span> <i>items</i></b><span>Core lines in the catalog</span></div>
           <div><b>By the <i>case</i></b><span>Wholesale pack sizes</span></div>
           <div><b>One <i>quote</i></b><span>For your whole list</span></div>
           <div><b>Local</b><span>General Wholesale Co.</span></div>
@@ -820,7 +820,7 @@
           <h1>What we carry</h1>
           <p>Everyday, high-turnover supplies in wholesale packs. Most items show current case pricing; select items show Ask for price. Add cases on the left and send your live list straight via WhatsApp from the Order List panel.</p>
         </div>
-        <div class="page-head-meta">84 items · 6 departments · By the case</div>
+        <div class="page-head-meta"><span data-catalog-count>84</span> items · 6 departments · By the case</div>
       </div>
     </div>
     <section aria-label="Product catalog and live order list">
@@ -1009,7 +1009,7 @@
           <div class="panel">
             <h3>At a glance</h3>
             <ul style="margin:8px 0 0;padding-left:18px;color:var(--ink-2);font-size:0.9375rem;line-height:1.8">
-              <li><b style="color:var(--ink)">84 items</b> across six departments</li>
+              <li><b style="color:var(--ink)"><span data-catalog-count>84</span> items</b> across six departments</li>
               <li><b style="color:var(--ink)">Sold by the case</b> in practical pack sizes</li>
               <li><b style="color:var(--ink)">Local delivery</b> to your store</li>
               <li><b style="color:var(--ink)">One list, one quote</b> at current pricing</li>
@@ -1281,7 +1281,7 @@
         </div>
         <div class="pages-grid">
           <a class="page-card" href="#/home"><span class="pc-no">PAGE 01</span><h3>Home</h3><p>Highlights, departments, who we serve, and how ordering works.</p><span class="pc-go">Open page</span></a>
-          <a class="page-card" href="#/catalog"><span class="pc-no">PAGE 02</span><h3>Catalog</h3><p>All 84 items with search, department filters, and pack sizes. Add cases to your list.</p><span class="pc-go">Open page</span></a>
+          <a class="page-card" href="#/catalog"><span class="pc-no">PAGE 02</span><h3>Catalog</h3><p>All <span data-catalog-count>84</span> items with search, department filters, and pack sizes. Add cases to your list.</p><span class="pc-go">Open page</span></a>
           <a class="page-card" href="#/how"><span class="pc-no">PAGE 03</span><h3>How to Order</h3><p>The four steps from list to delivery, why stores buy from us, and the full FAQ.</p><span class="pc-go">Open page</span></a>
           <a class="page-card" href="#/order"><span class="pc-no">PAGE 04</span><h3>Your Order</h3><p>Review your list, add your store details, and send it in on WhatsApp for one quote.</p><span class="pc-go">Open page</span></a>
           <a class="page-card" href="#/about"><span class="pc-no">PAGE 05</span><h3>About</h3><p>How we source line by line, what we stock, and local delivery from General Wholesale Co.</p><span class="pc-go">Open page</span></a>
@@ -2064,7 +2064,117 @@ if(osClearBtn){ var osClearArmed=false, osClearTimer;
     order={}; render(); renderFeatured(); renderOrder(); toast('Order list cleared');
   });
 }
+/* Catalog source: Supabase public_products (safe public fields only).
+   Square is no longer a website source. The embedded list above is only
+   an offline fallback and description/pack enrichment for matched items.
+   When the view exposes sell_price/in_stock, Supabase wins for price,
+   stock, name, category and image. No cost or supplier field is read. */
+var SUPABASE_CATALOG_URL = "https://dhbdcshvcyvzempjydob.supabase.co/rest/v1/public_products?select=*&limit=1000";
+var SUPABASE_PUBLISHABLE_KEY = "sb_publishable_aCsLFfvNlB635yIb7CkhiQ_CvjmoLIN";
+var SKU_TO_LEGACY_ID = {"4590-Case": "gw-040-seat-cover", "4590-Unit": "gw-043-seat-cover-pack", "727149V": "sq-al-pan-round-9", "7761575": "nitrile-xl", "AL-I1416": "sq-foil-cushion-1416", "BGRPW91": "sq-bagasse9", "BLKRND16": "sq-round16", "BLKRND24": "sq-round24", "BLKRND32": "sq-round32", "BP01K": "sq-bio-box-1", "BP02K": "sq-bio-box-2", "BP03K": "sq-bio-box-3", "BP04K": "sq-bio-box-4", "BP08K": "sq-bio-box-8", "BT-2PLY-EMB-96R": "gw-039-bathroom-tissue", "CL334013": "gw-038-can-liner", "CP12": "sq-pet-cup-12", "CP20": "sq-pet-cup-20-box", "CPL98": "sq-flat-lid-98-1000", "CS501": "sq-clam45", "CS905": "sq-clam88", "CUP-PET-CLR-16OZ-1000": "sq-pet-cup-16", "CUP-PET-CLR-20OZ-1000": "sq-pet-cup-20", "CUP-PET-CLR-24OZ-1000": "sq-pet-cup-24", "CUP-PET-CLR-32OZ-1000": "sq-pet-cup-32", "CUP-PP-INJ-20OZ-500": "sq-pp-cup-20", "DAKFN54B": "sq-cutlery-kit-5in1", "DLCLU": "sq-delilids", "DLCU8": "sq-deli8cups", "DURO-4-KRAFT-500": "sq-duro-kraft-bags", "FH24": "rect24", "FOIL-AL-12M-9IN-500CT": "foil-sheets-9", "HC-PP-WHT-1CMP-9x6-150": "sq-white96", "HRT-1PLY-WHT-8X600-12R": "gw-041-roll-towel", "HTW": "sq-handtowel", "KZ-GLV-BLK-M-1K": "nitrile-m", "KZ-GLV-BLK-XL-1K": "nitrile-l", "LID-AL-FS": "sq-al-pan-full-lid", "LID-AL-HS": "sq-al-pan-half-lid", "MW12-DRYWAX-8X1075-6K": "sq-dry-wax-deli-paper", "NAP-IF-KFT-2PLY-6K": "gw-042-napkins-kraft", "PAN-AL-FS-DEEP": "sq-al-pan-full-deep", "PAN-AL-FS-SHALLOW": "sq-al-pan-full-shallow", "PAN-AL-RND-7IN": "sq-al-pan-round-7", "PASW10W": "sq-papercup10", "PC150": "sq-portion15", "PC150250L": "sq-petlid", "PC200": "sq-portion2", "PP225B": "sq-blk66", "PP881": "sq-white88-1comp", "PP883": "sq-white88-3comp", "PP991B": "sq-black99-1comp", "RP33G1B": "sq-ripac-33gal", "SRC12": "rect12", "STRWJ1600": "sq-straws-jumbo", "TANKON-OVEN-GRILL-1GAL": "sq-tankon-oven-grill-cleaner", "TB08": "deli8", "TC61": "sq-duo66", "TC83M": "sq-duo88", "TH-313-230": "sq-thermal-paper", "TNK-ALLPURPOSECLEANER": "sq-tankon-all-purpose-cleaner", "TNK-BLEACH": "sq-tankon-bleach", "TNK-BODYWASH": "sq-tankon-body-wash", "TNK-BUGREMOVERWASHERFL": "sq-tankon-bug-remover-washer-fluid", "TNK-CARWINDSHIELDWASHE": "sq-tankon-car-windshield-washer-fluid", "TNK-DISHSOAP": "sq-tankon-dish-soap", "TNK-FACECREAM": "sq-tankon-face-cream", "TNK-FOAMINGHANDSOAP": "sq-tankon-foaming-hand-soap", "TNK-GLASSCLEANER": "sq-tankon-glass-cleaner", "TNK-HAIRSHAMPOOCONDITI": "sq-tankon-hair-shampoo-conditioner", "TNK-HANDCREAM": "sq-tankon-hand-cream", "TNK-HEAVYDUTYDEGREASER": "sq-tankon-heavy-duty-degreaser", "TNK-LIQUIDLAUNDRYDETER": "sq-tankon-liquid-laundry-detergent", "TNK-SKINCARECREAM": "sq-tankon-skin-care-cream", "TP48": "tp", "TSH17-400": "sq-thank-you-tshirt-bags", "V61BL": "sq-mfpp66"};
+function cleanCatalogText(v){ return String(v==null?"":v).replace(/\s+/g," ").trim(); }
+function catalogCategory(row, legacy){
+  var c = cleanCatalogText(row.category);
+  if(CATS.indexOf(c)>0) return c;
+  var n = (cleanCatalogText(row.name)+" "+cleanCatalogText(row.sku)).toLowerCase();
+  if(/glove/.test(n)) return "Gloves & PPE";
+  if(/foil|aluminum pan|pan lid/.test(n)) return "Foil & Wrap";
+  if(/tankon|bleach|cleaner|degreaser|soap|detergent|washer fluid/.test(n) && !/body wash|shampoo|cream/.test(n)) return "Janitorial & Cleaning";
+  if(/shampoo|body wash|cream/.test(n)) return "Personal Care";
+  if(/tissue|towel|napkin|bag|liner|seat cover|thermal paper|dry wax|kraft/.test(n) && !/bio box/.test(n)) return "Paper & Bags";
+  if(legacy && legacy.cat) return legacy.cat;
+  return "Containers & Cups";
+}
+function syncSupabaseCatalog(){
+  if(!window.fetch) return;
+  var ctrl = ("AbortController" in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 8000) : null;
+  fetch(SUPABASE_CATALOG_URL, {
+    headers:{ "apikey":SUPABASE_PUBLISHABLE_KEY, "Authorization":"Bearer "+SUPABASE_PUBLISHABLE_KEY, "Accept":"application/json" },
+    signal: ctrl ? ctrl.signal : undefined
+  }).then(function(r){
+    if(timer) clearTimeout(timer);
+    if(!r.ok) throw new Error("catalog "+r.status);
+    return r.json();
+  }).then(function(rows){
+    if(!Array.isArray(rows) || rows.length<10) return;
+    rows = rows.filter(function(row){
+      var sku=cleanCatalogText(row.sku).toUpperCase();
+      var name=cleanCatalogText(row.name).toLowerCase();
+      return sku.indexOf("SAMPLE-")!==0 && name.indexOf("sample ")!==0;
+    });
+    if(rows.length<10) return;
+    var authoritative = rows.some(function(row){
+      return row.sell_price!==null && row.sell_price!==undefined && row.sell_price!=="" ||
+        row.in_stock!==null && row.in_stock!==undefined;
+    });
+    var legacyById={};
+    PRODUCTS.forEach(function(p){ legacyById[p.id]=p; });
+    var seen={};
+    var next=rows.map(function(row){
+      var sku=cleanCatalogText(row.sku);
+      var legacy=legacyById[SKU_TO_LEGACY_ID[sku]]||null;
+      var id=legacy?legacy.id:("sb-"+sku.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""));
+      if(seen[id]) id=id+"-"+cleanCatalogText(row.id).slice(0,8);
+      seen[id]=true;
+      var name=cleanCatalogText(row.name);
+      var variation=cleanCatalogText(row.size_label||row.variation);
+      if(variation && variation.toLowerCase().indexOf("regular")!==0 && name.toLowerCase().indexOf(variation.toLowerCase())<0){
+        name=name+" - "+variation;
+      }
+      var price=null;
+      if(row.sell_price!==null && row.sell_price!==undefined && row.sell_price!==""){
+        var parsed=parseFloat(row.sell_price);
+        if(isFinite(parsed) && parsed>0) price=parsed;
+      }
+      if(price===null && !authoritative && legacy && legacy.price) price=legacy.price;
+      var outOfStock;
+      if(row.in_stock!==null && row.in_stock!==undefined) outOfStock=!row.in_stock;
+      else if(row.stock_qty!==null && row.stock_qty!==undefined) outOfStock=!(parseFloat(row.stock_qty)>0);
+      else if(row.current_quantity!==null && row.current_quantity!==undefined) outOfStock=!(parseFloat(row.current_quantity)>0);
+      else if(!authoritative && legacy) outOfStock=!!legacy.outOfStock;
+      else outOfStock=false;
+      var pack=cleanCatalogText(row.pack_label||row.pack_details||row.pack);
+      if(!pack && row.units_per_case) pack=cleanCatalogText(row.units_per_case)+" / "+cleanCatalogText(row.unit_label||"case");
+      if(!pack && variation.indexOf("/")>0) pack=cleanCatalogText(variation.split(",").pop());
+      if(!pack && legacy) pack=legacy.pack;
+      if(!pack) pack="By the "+cleanCatalogText(row.unit_label||"case");
+      var item={
+        id:id,
+        sku:sku,
+        name:name,
+        cat:catalogCategory(row,legacy),
+        desc:cleanCatalogText(row.description)||(legacy?legacy.desc:"Wholesale supply item. Message us on WhatsApp for details."),
+        pack:pack,
+        outOfStock:outOfStock
+      };
+      if(price!==null) item.price=price;
+      var image=cleanCatalogText(row.image_url||row.photo_url);
+      if(image){
+        var oldPhoto=PRODUCT_PHOTOS[id]||{};
+        PRODUCT_PHOTOS[id]={img:image, dim:oldPhoto.dim||"", gallery:oldPhoto.gallery||[]};
+      }
+      return item;
+    });
+    next.sort(function(a,b){
+      var ca=CATS.indexOf(a.cat), cb=CATS.indexOf(b.cat);
+      return ca!==cb ? ca-cb : a.name.localeCompare(b.name);
+    });
+    PRODUCTS=next;
+    Object.keys(order).forEach(function(id){
+      var p=PRODUCTS.find(function(x){return x.id===id});
+      if(!p || p.outOfStock) delete order[id];
+    });
+    saveOrder();
+    document.querySelectorAll("[data-catalog-count]").forEach(function(el){ el.textContent=PRODUCTS.length; });
+    renderCatIndex(); render(); renderFeatured(); renderOrder();
+  }).catch(function(){
+    if(timer) clearTimeout(timer);
+    /* Keep the embedded fallback catalog if Supabase cannot be reached. */
+  });
+}
 renderCatIndex(); render(); renderFeatured(); renderOrder();
+syncSupabaseCatalog();
 </script>
 <script>
 /* Page router. Each page is its own view with its own address, like #/catalog or #/privacy. */
